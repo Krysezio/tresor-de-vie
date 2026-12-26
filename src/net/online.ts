@@ -36,8 +36,11 @@ export const savedOnline = (): Saved | null => {
 export const forgetOnline = () => { store.del(HOST); store.del(GUEST); };
 
 /** Le lien d'invitation, à envoyer par WhatsApp. */
+export const PUBLIC_URL = 'https://krysezio.github.io/tresor-de-vie/';
 export const inviteLink = (code: string) => {
-  const u = new URL(location.href);
+  // Dans l'appli Android, la page est servie depuis le téléphone : on invite vers le site public
+  const local = 'Capacitor' in window || !/^https?:$/.test(location.protocol) || /claude\.ai|claudeusercontent/.test(location.hostname);
+  const u = new URL(local ? PUBLIC_URL : location.href);
   u.search = ''; u.hash = '';
   u.searchParams.set('partie', code);
   const b = brokersFromUrl(); if (b) u.searchParams.set('broker', b[0]);
