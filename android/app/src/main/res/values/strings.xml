@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Trésor de Vie</string>
+    <string name="title_activity_main">Trésor de Vie</string>
+    <string name="package_name">app.tresordevie.famille</string>
+    <string name="custom_url_scheme">app.tresordevie.famille</string>
+</resources>

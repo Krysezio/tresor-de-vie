@@ -1,0 +1,6 @@
+{
+  "appId": "app.tresordevie.famille",
+  "appName": "Trésor de Vie",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#15233f" }
+}

@@ -1,0 +1,30 @@
+
+=== Mode adulte — 10000 parties ===
+stratégie      | score méd | victoires | patrimoine réel méd | objectifs | perte max moy | bonheur fin | liberté moy | bat équilibré
+equilibre      |       416 |    82.0 % |             810 394 |      93 % |        18.4 % |          65 |        93 % | —
+livret         |       250 |     0.2 % |             312 230 |      70 % |         0.1 % |          43 |        15 % | 1.7 %
+actions        |       330 |     6.1 % |           1 192 813 |      96 % |        34.9 % |          31 |        97 % | 6.7 %
+speculateur    |       186 |     0.4 % |             771 628 |      89 % |        60.3 % |          28 |        83 % | 1.9 %
+paniqueur      |       308 |     1.1 % |             369 014 |      74 % |        19.1 % |          45 |        40 % | 3.7 %
+cigale         |       277 |    10.2 % |             257 407 |      61 % |        21.9 % |          78 |        40 % | 11.3 %
+Équilibré bat chaque autre stratégie : livret 98 %, actions 93 %, speculateur 98 %, paniqueur 96 %, cigale 89 %
+
+=== Mode enfant — 10000 parties ===
+stratégie      | score méd | victoires | patrimoine réel méd | objectifs | perte max moy | bonheur fin | liberté moy | bat équilibré
+equilibre      |       317 |    29.8 % |                  95 |      71 % |        12.8 % |          43 |        59 % | —
+livret         |       226 |     4.2 % |                  77 |      66 % |         0.0 % |          31 |        14 % | 19.3 %
+actions        |       327 |    29.1 % |                 108 |      78 % |        22.6 % |          36 |        74 % | 49.8 %
+speculateur    |       326 |    28.5 % |                 107 |      78 % |        22.6 % |          36 |        74 % | 50.1 %
+paniqueur      |       267 |     6.9 % |                  83 |      69 % |        11.8 % |          33 |        40 % | 28.4 %
+cigale         |       213 |     1.6 % |                  47 |      53 % |        12.9 % |          39 |        26 % | 15.4 %
+Équilibré bat chaque autre stratégie : livret 81 %, actions 50 %, speculateur 50 %, paniqueur 72 %, cigale 85 %
+
+=== Mode enfant (3 pots) — 10000 parties ===
+stratégie      | score méd | victoires | patrimoine réel méd | objectifs | perte max moy | bonheur fin | liberté moy | bat équilibré
+equilibre      |       323 |    33.1 % |                  96 |      72 % |        13.7 % |          44 |        63 % | —
+livret         |       226 |     4.1 % |                  77 |      66 % |         0.0 % |          31 |        14 % | 18.4 %
+actions        |       327 |    27.2 % |                 108 |      78 % |        22.6 % |          36 |        74 % | 46.8 %
+speculateur    |       326 |    26.6 % |                 107 |      78 % |        22.6 % |          36 |        74 % | 46.7 %
+paniqueur      |       269 |     7.4 % |                  84 |      70 % |        12.6 % |          33 |        43 % | 27.5 %
+cigale         |       213 |     1.5 % |                  47 |      53 % |        12.9 % |          39 |        26 % | 14.4 %
+Équilibré bat chaque autre stratégie : livret 82 %, actions 53 %, speculateur 53 %, paniqueur 73 %, cigale 86 %

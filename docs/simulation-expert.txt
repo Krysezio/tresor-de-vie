@@ -1,0 +1,5 @@
+2000 vies, profil Salarié, allocation équilibrée
+parcours    | patrimoine réel : p10 / médiane / moyenne / p90 | score méd | bonheur | a connu une faillite | dette de caution
+salarie     | 708 524 / 1 154 356 / 1 206 263 / 1 751 901 | 425 | 50 | 0 % | 0 % | patron 0 %
+repreneur   | 134 292 / 1 175 637 / 1 289 092 / 2 554 091 | 389 | 42 | 27 % | 3 % | patron 99 %
+prudent     | 278 522 / 789 802 / 871 378 / 1 527 481 | 381 | 48 | 7 % | 0 % | patron 92 %
