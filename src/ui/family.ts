@@ -22,10 +22,22 @@ export async function unlockFamily(code: string, remember = true): Promise<boole
   }
 }
 
-/** Au démarrage : rouvre le paquet si le code a déjà été saisi sur cet appareil. */
+/** Code famille retenu sur cet appareil. */
+export function familyCode(): string | null {
+  try { return localStorage.getItem(STORE); } catch { return null; }
+}
+
+/** Code porté par le lien familial : …/tresor-de-vie/#famille=CODE (jamais envoyé au serveur). */
+function codeFromUrl(): string | null {
+  const m = /[#&]famille=([^&]+)/.exec(location.hash);
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+/** Au démarrage : lien familial, sinon code déjà retenu sur cet appareil. */
 export function autoUnlockFamily() {
-  let code: string | null = null;
-  try { code = localStorage.getItem(STORE); } catch { /* stockage indisponible */ }
+  const fromUrl = codeFromUrl();
+  if (fromUrl) { void unlockFamily(fromUrl, true); return; }
+  const code = familyCode();
   if (code) void unlockFamily(code, false);
 }
 

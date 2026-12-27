@@ -1,6 +1,7 @@
 import type { GameConfig } from '../engine';
 import { connectRelay, newRoomCode, type Relay, type Status } from './relay';
 import { createRoom, reduce, type Action, type Room } from './room';
+import { familyCode } from '../ui/family';
 
 /** Distribue une action sans son appareil (il est ajouté par le contrôleur). */
 type DistributiveOmit<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
@@ -44,6 +45,9 @@ export const inviteLink = (code: string) => {
   u.search = ''; u.hash = '';
   u.searchParams.set('partie', code);
   const b = brokersFromUrl(); if (b) u.searchParams.set('broker', b[0]);
+  // Le lien emporte le code famille : les invités voient directement les personnages de la famille
+  const f = familyCode();
+  if (f) u.hash = `famille=${encodeURIComponent(f)}`;
   return u.toString();
 };
 

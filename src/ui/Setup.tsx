@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GameConfig, Mode, StrategyId } from '../engine';
 import { characterById, characters, familyUnlocked, onCharactersChange } from './characters';
-import { forgetFamily, unlockFamily } from './family';
+import { unlockFamily } from './family';
 import { cleanRoomCode } from '../net/relay';
 
 /** Rafraîchit le composant quand le paquet famille est déverrouillé. */
@@ -14,12 +14,7 @@ export function useCharacters() {
 function FamilyLock() {
   const [code, setCode] = useState('');
   const [state, setState] = useState<'idle' | 'busy' | 'wrong'>('idle');
-  if (familyUnlocked()) {
-    return (
-      <p className="small muted row">Personnages de la famille déverrouillés sur cet appareil.
-        <button className="chip" onClick={() => forgetFamily()}>Les masquer</button></p>
-    );
-  }
+  if (familyUnlocked()) return null;
   const go = async () => {
     setState('busy');
     setState((await unlockFamily(code)) ? 'idle' : 'wrong');
@@ -102,6 +97,11 @@ export function Setup({ initial, onStart, onOnline, onJoin, joinCode, resume }: 
 }) {
   const cast = useCharacters();
   const [v, setV] = useState(initial);
+  // Famille disponible et réglage encore par défaut : on commence avec le premier personnage de la famille
+  useEffect(() => {
+    const fam = cast.find((c) => c.family);
+    if (fam && v.humans.length === 1 && v.humans[0].avatar === 'alex') setV((x) => ({ ...x, humans: [{ name: fam.name, avatar: fam.id }] }));
+  }, [cast, v.humans]);
   const set = (patch: Partial<SetupValue>) => setV((x) => ({ ...x, ...patch }));
   const level = v.mode === 'adulte' ? 'adulte' : v.smallKid ? 'petit' : 'grand';
   const picked = v.humans.map((h) => h.avatar).filter(Boolean) as string[];
